@@ -1,0 +1,58 @@
+@startuml
+skinparam linetype ortho
+skinparam shadowing false
+skinparam class {
+    BackgroundColor White
+    ArrowColor #2688d4
+    BorderColor #2688d4
+}
+
+' Tablas Maestras
+package "Tienda" {
+entity "CLIENTE" as cliente {
+  * cod_cliente : INT <<PK>>
+  --
+  nombre : VARCHAR(50)
+  apellidos : VARCHAR(50)
+  direccion : VARCHAR(100)
+  telefono : INT
+}
+
+entity "PRODUCTO" as producto {
+  * cod_producto : INT <<PK>>
+  --
+  descripcion : VARCHAR(100)
+  precio : FLOAT
+  num_existencia : INT
+}
+
+entity "PROVEEDOR" as proveedor {
+  * cod_proveedor : INT <<PK>>
+  --
+  nombre : VARCHAR(50)
+  apellidos : VARCHAR(50)
+  direccion : VARCHAR(100)
+  provincia : VARCHAR(50)
+  telefono : INT
+}
+
+' Tablas de Relación (Contienen las FKs)
+entity "COMPRA" as compra {
+  * cod_cliente : INT <<PK>> <<FK>>
+  * cod_producto : INT <<PK>> <<FK>>
+  * fecha_compra : DATE <<PK>>
+}
+
+entity "SUMINISTRA" as suministra {
+  * cod_producto : INT <<PK>> <<FK>>
+  * cod_proveedor : INT <<PK>> <<FK>>
+}
+}
+
+' Relaciones Definidas
+cliente --o{ compra : "realiza"
+producto --o{ compra : "es comprado"
+producto --o{ suministra : "es provisto"
+proveedor --o{ suministra : "entrega"
+
+@enduml
